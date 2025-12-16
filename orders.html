@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Orders - Shoplane</title>
+</head>
+<body>
+    <h1>Your Orders</h1>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div style="border:1px solid #ccc; padding:15px; margin:10px;">
+                <h3>Order ID: {{ order._id }}</h3>
+                <p>Status: {{ order.status }}</p>
+                <p>Date: {{ order.created_at_str }}</p>
+                <p>Total Price: ₹{{ order.total_price }}</p>
+
+                <h4>Products:</h4>
+                <ul>
+                    {% for product in order.products %}
+                        <li>
+                            {{ product.name }} - ₹{{ product.price }} × {{ product.quantity }} = ₹{{ product.total }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have no orders yet.</p>
+        <a href="/products">Go Shopping</a>
+    {% endif %}
+
+</body>
+</html>

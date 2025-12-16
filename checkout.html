@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Shoplane</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<header class="checkout-header">
+    <h1>Checkout 🛒</h1>
+    <a href="/cart" class="back-btn">← Back to Cart</a>
+</header>
+
+<main class="checkout-container">
+
+    <div class="checkout-box fade-in">
+        <h2>Billing Details</h2>
+        <form id="checkoutForm">
+            <input type="text" name="name" id="name" placeholder="Full Name" required>
+            <input type="email" name="email" id="email" placeholder="Email" required>
+            <input type="tel" name="phone" id="phone" placeholder="Phone Number" required>
+            <input type="text" name="address" id="address" placeholder="Shipping Address" required>
+            <h3>Total Amount: ₹<span id="totalAmount">{{ total_price }}</span></h3>
+            <button type="button" id="payBtn">Pay Now 💳</button>
+        </form>
+        <p id="paymentMsg"></p>
+    </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/mens.js') }}"></script>
+
+</body>
+</html>

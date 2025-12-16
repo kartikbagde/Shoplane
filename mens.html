@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shoplane | Men's Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mens.css') }}">
+</head>
+<body>
+
+<!-- ===== Header (reuse same navbar) ===== -->
+{% include "header.html" %}
+
+<!-- ===== Hero Section ===== -->
+<section class="mens-hero">
+    <h1>Men’s Fashion</h1>
+    <p>Premium styles curated just for you</p>
+</section>
+
+<!-- ===== Search & Filter ===== -->
+<section class="mens-controls">
+    <input type="text" id="searchInput" placeholder="Search men's fashion...">
+
+    <select id="priceFilter">
+        <option value="">Sort by Price</option>
+        <option value="low">Low to High</option>
+        <option value="high">High to Low</option>
+    </select>
+</section>
+
+<!-- ===== Products Grid ===== -->
+<section class="mens-container" id="productGrid">
+
+    {% for product in mens_products %}
+    <div class="mens-card" data-name="{{ product.name | lower }}" data-price="{{ product.price }}">
+        <div class="img-box">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <span class="wishlist-btn" onclick="addWishlist(this)">♡</span>
+        </div>
+
+        <div class="info">
+            <h3>{{ product.name }}</h3>
+            <p class="brand">{{ product.brand }}</p>
+            <p class="price">₹{{ product.price }}</p>
+
+            <button class="btn-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+    {% endfor %}
+
+</section>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast">
+    <span id="toastMsg"></span>
+    <button id="undoBtn">Undo</button>
+</div>
+
+<script src="{{ url_for('static', filename='js/mens.js') }}"></script>
+</body>
+</html>

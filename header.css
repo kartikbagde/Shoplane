@@ -1,0 +1,61 @@
+/* static/css/header.css */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff3f6c;
+    text-decoration: none;
+}
+
+.nav-links a {
+    margin: 0 12px;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #ff3f6c;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-actions input {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.nav-actions button {
+    padding: 6px 10px;
+    border: none;
+    background-color: #ff3f6c;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cart-badge {
+    background-color: #ff3f6c;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    vertical-align: top;
+    margin-left: 4px;
+}

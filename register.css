@@ -1,0 +1,124 @@
+/* ------------------ Base ------------------ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f8f8;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    width: 95%;
+    max-width: 1000px;
+    height: 550px;      /* smaller height */
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* ---------------- Left - Image Carousel ---------------- */
+.left-side {
+    flex: 1.2;
+    position: relative;
+}
+
+.left-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.left-side img.active {
+    opacity: 1;
+}
+
+/* ---------------- Right - Signup Form ---------------- */
+.right-side {
+    flex: 0.8;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-side h1 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 2rem;
+}
+
+.right-side p {
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.right-side form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.right-side input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.right-side input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.right-side button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.right-side button:hover {
+    background-color: #0056b3;
+}
+
+.right-side p a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.right-side p a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-side, .right-side {
+        width: 100%;
+        height: 300px;
+    }
+
+    .right-side {
+        padding: 30px;
+    }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Shoplane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Shoplane</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="/logout" class="logout">Logout</a></li>
+    </ul>
+</nav>
+
+<!-- Dashboard Container -->
+<div class="dashboard">
+
+    <h1>Welcome back 👋</h1>
+    <p class="subtitle">Here’s what’s happening with your account</p>
+
+    <!-- Stats Cards -->
+    <div class="stats">
+        <div class="card">
+            <h2>🛍 Orders</h2>
+            <p>5</p>
+        </div>
+
+        <div class="card">
+            <h2>❤️ Wishlist</h2>
+            <p>12</p>
+        </div>
+
+        <div class="card">
+            <h2>📦 Cart</h2>
+            <p>3</p>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="section">
+        <h2>Recent Orders</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#SL1023</td>
+                    <td>Men’s Jacket</td>
+                    <td class="delivered">Delivered</td>
+                    <td>12 Dec 2025</td>
+                </tr>
+                <tr>
+                    <td>#SL1024</td>
+                    <td>Women’s Dress</td>
+                    <td class="pending">Pending</td>
+                    <td>14 Dec 2025</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

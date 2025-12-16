@@ -1,0 +1,61 @@
+<!-- templates/header.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shoplane</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">
+        <a href="/products">Shoplane</a>
+    </div>
+
+    <nav class="nav-links">
+        <a href="/mens">Men's Fashion</a>
+        <a href="/womens">Women's Fashion</a>
+        <a href="/accessories">Accessories</a>
+    </nav>
+
+    <div class="nav-actions">
+        <!-- Search bar -->
+        <input type="text" id="searchInput" placeholder="🔍 Search products...">
+
+        <!-- Dark mode toggle -->
+        <button id="darkToggle">🌙</button>
+
+        <!-- Wishlist -->
+        <a href="/wishlist" class="wishlist-link">❤️ Wishlist</a>
+
+        <!-- Cart -->
+        <a href="/cart" class="cart-icon">
+            🛒
+            <span class="cart-badge">{{ cart_count if cart_count else 0 }}</span>
+        </a>
+    </div>
+</header>
+
+<script>
+/* ====================== Search Filter ====================== */
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+    searchInput.addEventListener("keyup", () => {
+        const value = searchInput.value.toLowerCase();
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.style.display = card.dataset.name.includes(value) ? "block" : "none";
+        });
+    });
+}
+
+/* ====================== Dark Mode Toggle ====================== */
+const darkBtn = document.getElementById("darkToggle");
+if (darkBtn) {
+    darkBtn.onclick = () => {
+        document.documentElement.classList.toggle("dark");
+        darkBtn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+    };
+}
+</script>
+</body>
+</html>

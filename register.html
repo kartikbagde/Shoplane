@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Shoplane</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Left side - Image carousel -->
+        <div class="left-side">
+            <img src="https://assets.vogue.com/photos/63d19420a1c8d7985db51cd0/3:4/w_1600%2Cc_limit/GettyImages-1459103647.jpg" class="active" alt="Fashion 1">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/gettyimages-2201148042-67bcd29e9040c.jpg?resize=980:*" alt="Fashion 2">
+            <img src="https://images.pexels.com/photos/9843189/pexels-photo-9843189.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Fashion 3">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmDXOgA_TV-pl4L_CSmJxv9h4RiRQZOyvKZA&s" alt="Fashion 4">
+        </div>
+
+        <!-- Right side - Signup form -->
+        <div class="right-side">
+            <h1>Sign Up</h1>
+            <p>Create your account and start shopping the latest fashion trends!</p>
+
+            <form method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="phonenumber" placeholder="Phone Number" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="/login">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- JS for carousel -->
+    <script>
+        // ---------------- Carousel Images ----------------
+        const images = document.querySelectorAll('.left-side img');
+        let current = 0;
+
+        setInterval(() => {
+            images[current].classList.remove('active');
+            current = (current + 1) % images.length;
+            images[current].classList.add('active');
+        }, 3000);
+
+        // ---------------- Background Color Rotation ----------------
+        const colors = ["#f8f8f8", "#ffe4e1", "#e6f7ff", "#fff0f5", "#f0fff0"];
+        let currentColor = 0;
+
+        setInterval(() => {
+            document.body.style.backgroundColor = colors[currentColor];
+            currentColor = (currentColor + 1) % colors.length;
+        }, 3500);
+    </script>
+
+</body>
+</html>

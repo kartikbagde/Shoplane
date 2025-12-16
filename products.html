@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shoplane | Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="navbar">
+    <div class="nav-left">
+        <h2 class="logo">
+            <a href="{{ url_for('products_page') }}">Shoplane</a>
+        </h2>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('mens') }}">Men</a>
+            <a href="/products?category=Women">Women</a>
+            <a href="/products?category=Accessories">Accessories</a>
+        </nav>
+    </div>
+
+    <div class="nav-actions">
+        <input type="text" id="searchInput" placeholder="🔍 Search products...">
+        <button id="darkToggle">🌙</button>
+
+        <a href="/cart" class="cart-icon">
+            🛒
+            <span class="cart-badge">{{ cart_count if cart_count else 0 }}</span>
+        </a>
+    </div>
+</header>
+
+<!-- ================= Hero Slider ================= -->
+<section class="hero-container">
+    <div class="hero-slider">
+        <img src="http://127.0.0.1:5500/E-CommerceWebsite/img/img1.png" class="hero-img active">
+        <img src="http://127.0.0.1:5500/E-CommerceWebsite/img/img4.png" class="hero-img">
+        <img src="http://127.0.0.1:5500/E-CommerceWebsite/img/img2.png" class="hero-img">
+        <img src="http://127.0.0.1:5500/E-CommerceWebsite/img/img3.png" class="hero-img">
+    </div>
+</section>
+
+<!-- ================= Page Title ================= -->
+<h1 class="page-title">Latest Fashion Picks</h1>
+
+<!-- ================= Category Filter ================= -->
+<form method="GET" class="filter-form">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>
+            {{ cat }}
+        </option>
+        {% endfor %}
+    </select>
+</form>
+
+<!-- ================= Products Grid ================= -->
+<div class="product-grid" id="productGrid">
+
+    {% for product in products %}
+    <div class="product-card" data-name="{{ product.name | lower }}">
+        
+        <div class="img-box">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="category">{{ product.category }}</p>
+            <p class="price">₹{{ product.price }}</p>
+
+            <div class="actions">
+                <a href="/add_to_cart/{{ product._id }}" class="btn">
+                    Add to Cart
+                </a>
+                <a href="/product/{{ product._id }}" class="details">
+                    View Details
+                </a>
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- ================= Toast Notification ================= -->
+<div id="toast" class="toast">
+    <span id="toastMsg"></span>
+    <button id="undoBtn">UNDO</button>
+</div>
+
+<audio id="toastSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= Scripts ================= -->
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+
+</body>
+</html>

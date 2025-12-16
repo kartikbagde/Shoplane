@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shoplane | Women</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mens.css') }}">
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="navbar">
+    <div class="nav-left">
+        <h2 class="logo"><a href="{{ url_for('products_page') }}">Shoplane</a></h2>
+        <nav class="nav-links">
+            <a href="{{ url_for('mens') }}">Men</a>
+            <a href="{{ url_for('womens') }}" class="active">Women</a>
+            <a href="/products?category=Accessories">Accessories</a>
+        </nav>
+    </div>
+
+    <div class="nav-actions">
+        <input type="text" id="searchInput" placeholder="🔍 Search products...">
+        <button id="darkToggle">🌙</button>
+        <a href="/wishlist">❤️ Wishlist</a>
+        <a href="/cart" class="cart-icon">
+            🛒
+            <span class="cart-badge" id="cartBadge">{{ cart_count if cart_count else 0 }}</span>
+        </a>
+    </div>
+</header>
+
+<!-- ================= Page Title ================= -->
+<h1 class="page-title">Women's Collection</h1>
+
+<!-- ================= Products Grid ================= -->
+<div class="product-grid" id="productGrid">
+    {% for product in womens_products %}
+    <div class="product-card" data-name="{{ product.name | lower }}">
+        <div class="img-box">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <span class="wishlist-btn" onclick="toggleWishlist(this)">♡</span>
+        </div>
+
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="category">{{ product.category }}</p>
+            <p class="price">₹{{ product.price }}</p>
+
+            <div class="actions">
+                <a href="/add_to_cart/{{ product._id }}" class="btn" onclick="addToCartToast(event, '{{ product.name }}')">Add to Cart</a>
+                <a href="/product/{{ product._id }}" class="details">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ================= Scripts ================= -->
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+</body>
+</html>

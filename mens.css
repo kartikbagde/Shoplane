@@ -1,0 +1,145 @@
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #f8fafc;
+}
+
+/* ===== Hero ===== */
+.mens-hero {
+    height: 300px;
+    background: linear-gradient(to right, #0f172a, #1e293b);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mens-hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+/* ===== Controls ===== */
+.mens-controls {
+    max-width: 1200px;
+    margin: 30px auto;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.mens-controls input,
+.mens-controls select {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+}
+
+/* ===== Grid ===== */
+.mens-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+/* ===== Card ===== */
+.mens-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mens-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.img-box {
+    position: relative;
+    height: 280px;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: white;
+    padding: 6px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ===== Info ===== */
+.info {
+    padding: 16px;
+}
+
+.info h3 {
+    font-size: 18px;
+    margin: 6px 0;
+}
+
+.brand {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.price {
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.btn-cart {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #111827;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    display: none;
+    gap: 14px;
+}
+
+.toast.show {
+    display: flex;
+}
+
+#undoBtn {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    cursor: pointer;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    .toast {
+        bottom: 0;
+        width: 100%;
+        border-radius: 0;
+    }
+}
